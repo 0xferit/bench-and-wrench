@@ -52,7 +52,6 @@ main, footer { padding-inline: var(--gutter); }
 .tool { display: grid; grid-template-columns: 300px 1fr; gap: 16px 64px; padding-block: 56px; border-bottom: 1px solid var(--rule); scroll-margin-top: 0; }
 .tool > svg { width: 100%; margin-top: 8px; }
 .tool h2 { color: var(--ink); font-size: 32px; font-stretch: 108%; font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; }
-.tool-label { margin-top: 6px; font-size: 15px; }
 .tool-intro { max-width: 64ch; margin-top: 16px; }
 .command { display: flex; align-items: center; background: var(--command); }
 .command pre { flex: 1; padding: 14px 16px; white-space: pre-wrap; color: var(--ink); font: 500 14px/1.6 "Geist Mono", ui-monospace, Menlo, Consolas, monospace; }

@@ -1,12 +1,10 @@
 # Solidity Storage Optimizer
 
-**Relationship: Built.** I build and maintain this skill and the two Solidity libraries it applies. The skill's source is in this repository; the libraries keep their own repositories, releases and issue trackers.
-
 A skill for coding agents that cuts what a Solidity contract pays for storage. It packs each record into fewer slots and, where records are created and deleted all the time, reuses freed slots instead of paying for new ones.
 
 ## Why it earns a place
 
-Storage is the most expensive resource a contract touches, and the saving depends on details that are easy to get wrong by hand: how many bits a value needs, what may be rounded, which bits mark a slot as free. The skill turns those into a plan you approve, writes the code against two tested libraries, and checks it with boundary tests and measured gas.
+Storage is the most expensive resource a contract touches, and the saving depends on details that are easy to get wrong by hand: how many bits a value needs, what may be rounded, which bits mark a slot as free. The skill turns those into a plan you approve, writes the code against two tested libraries of mine, and checks it with boundary tests and measured gas.
 
 It also says no. It refuses rounding nobody approved, and tells you when recycling would not pay.
 

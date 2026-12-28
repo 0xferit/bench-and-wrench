@@ -41,11 +41,11 @@ class WebsiteBuildTests(unittest.TestCase):
     def test_catalog_is_rendered_and_new_entries_need_no_layout_code(self):
         readme = self.root / "README.md"
         readme.write_text(readme.read_text().replace(
-            "## What the labels mean",
-            "- [Boundary tool](tools/boundary-tool.md): A test tool.\n\n## What the labels mean",
+            "## What belongs here",
+            "- [Boundary tool](tools/boundary-tool.md): A test tool.\n\n## What belongs here",
         ))
         (self.root / "tools/boundary-tool.md").write_text(
-            "# Boundary tool\n\n**Relationship: Curated.**\n\nA boundary example.\n\n"
+            "# Boundary tool\n\nA boundary example.\n\n"
             "## Why it earns a place\n\nA singular use.\n\n"
             "## When it is useful\n\n- A singular moment.\n\n"
             "## Limits to understand\n\nA real limitation.\n\n"

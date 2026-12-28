@@ -14,8 +14,6 @@ INLINE_TOKEN = re.compile(r"\[([^\]]+)\]\(([^)]+)\)|\*\*([^*]+)\*\*|`([^`]+)`")
 CATALOG_LINK = re.compile(r"^- \[[^\]]+\]\((tools/[a-z0-9-]+\.md)\):", re.MULTILINE)
 SECTION_HEADING = re.compile(r"^## (.+)$", re.MULTILINE)
 COMMAND = re.compile(r"^```\w*\n(.+?)\n```$", re.DOTALL)
-RELATIONSHIP = re.compile(r"\*\*Relationship: ([^.]+)\.\*\*")
-LABEL = re.compile(r"\*\*([^*]+):\*\* (.+)")
 COLOUR_TOKEN = re.compile(r"--([a-z-]+):\s*(#[0-9a-f]{6});")
 APOSTROPHE = re.compile(r"(?<=\w)'(?=\w|\s|$)")
 # The sections every entry has, in the order the page shows them, and what the page calls them.
@@ -92,14 +90,10 @@ def _links(blocks):
     return [(label, target) for text in texts for label, target, _, _ in INLINE_TOKEN.findall(text) if target]
 
 
-def _tool(root, path, labels):
+def _tool(root, path):
     title, opening, sections = _parse((root / path).read_text())
-    paragraphs = [value for kind, value in opening if kind == "p"]
-    relationship = RELATIONSHIP.match(paragraphs[0]) if paragraphs else None
-    if relationship is None:
-        raise ValueError(f"Missing relationship in {path}")
     missing = [heading for heading in ENTRY_SECTIONS if heading not in sections]
-    if len(paragraphs) < 2:
+    if not opening:
         missing.insert(0, "an opening paragraph")
     if missing:
         raise ValueError(f"{path} is missing {', '.join(missing)}")
@@ -124,8 +118,7 @@ def _tool(root, path, labels):
       {picture.read_text().strip() if picture.exists() else "<div></div>"}
       <div>
         <h2>{_prose(title)}</h2>
-        <p class="tool-label">{_prose(labels[relationship.group(1)].partition(". ")[0].rstrip("."))}</p>
-        <div class="tool-intro">{_render([("p", value) for value in paragraphs[1:]])}</div>
+        <div class="tool-intro">{_render(opening)}</div>
         <div class="tool-access">{_render(steps)}{link}</div>
         <details><summary>Uses and limits</summary><div class="notes">{notes}</div></details>
       </div>
@@ -148,7 +141,6 @@ def _build(root):
     address = next((target for _, target in _links(_blocks(sections["Deployment"])) if target.startswith("https://")), None)
     if address is None:
         raise ValueError("The README's Deployment section must link to the public website")
-    labels = dict(LABEL.match(item).groups() for kind, items in _blocks(sections["What the labels mean"]) if kind == "ul" for item in items)
     palette = dict(reversed(COLOUR_TOKEN.findall((root / "site/style.css").read_text())))
     values = {
         "title": _prose(title),
@@ -156,7 +148,7 @@ def _build(root):
         "intro": _prose(intro),
         "repository_url": REPOSITORY_URL,
         "site_address": html.escape(address.rstrip("/") + "/"),
-        "tools": "\n".join(_tool(root, path, labels) for path in catalog),
+        "tools": "\n".join(_tool(root, path) for path in catalog),
         "credit": _inline(" ".join(sections["Credits"].split())),
         "theme_brand": palette["brand"],
         "theme_ink": palette["ink"],

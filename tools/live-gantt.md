@@ -1,7 +1,5 @@
 # Live Gantt
 
-**Relationship: Built.** I build and maintain Live Gantt. Its source, releases, and issue tracker live in the 0xferit/live-gantt repository linked below; this entry does not duplicate them.
-
 See a Claude Code session as a live timeline in your browser: what is running, what is waiting, which agents are at work, and when each milestone should finish. It reads files on your computer and sends nothing anywhere.
 
 ## Why it earns a place
@@ -36,7 +34,7 @@ Restart Claude Code, then run `/live-gantt:open` to set up the chart.
 
 - [Source and setup](https://github.com/0xferit/live-gantt)
 - [Latest release](https://github.com/0xferit/live-gantt/releases/latest)
-- [Report an issue upstream](https://github.com/0xferit/live-gantt/issues)
+- [Report an issue](https://github.com/0xferit/live-gantt/issues)
 - [Privacy and local data handling](https://github.com/0xferit/live-gantt#privacy)
 
-The upstream project offers a choice of the MIT or Apache License, Version 2.0. Live Gantt runs locally and has no analytics, remote assets, or outbound requests.
+Live Gantt offers a choice of the MIT or Apache License, Version 2.0. It runs locally and has no analytics, remote assets, or outbound requests.

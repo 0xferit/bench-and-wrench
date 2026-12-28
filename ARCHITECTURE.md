@@ -2,7 +2,7 @@
 
 ## Catalog
 
-Each tool has one authored entry in `tools/`. That entry owns the collection's assessment: purpose, reasons for inclusion, limits, relationship to the maintainer, and links to supporting work. The README is the entry point and index, not a second copy of those assessments. Every entry has the same four parts, an opening paragraph on the problem it solves, why it earns a place, when it is useful and its limits, so two entries can be read side by side; the build refuses an entry that lacks any of them. Its last section says how to get the tool.
+Each tool has one authored entry in `tools/`. That entry owns the collection's assessment: purpose, reasons for inclusion, limits, and links to supporting work. The README is the entry point and index, not a second copy of those assessments. Every entry has the same four parts, an opening paragraph on the problem it solves, why it earns a place, when it is useful and its limits, so two entries can be read side by side; the build refuses an entry that lacks any of them. Its last section says how to get the tool.
 
 The catalog uses Markdown so it remains readable directly in the repository. The website is generated from these entries rather than maintaining a competing catalog.
 
@@ -10,7 +10,7 @@ The catalog uses Markdown so it remains readable directly in the repository. The
 
 Tool implementations, releases, installation instructions, licenses, and support remain in their upstream repositories. This collection links to those authorities. It does not vendor tools or create separate release streams merely by featuring them. A skill package written for this collection is the exception: its source lives in `plugins/` and its manifest's version releases it.
 
-An entry states whether its relationship is Built, meaning I author and maintain the tool, or Curated. A Built entry links to its source; a Curated entry claims neither authorship nor maintenance.
+Every tool in the collection is built and maintained by its owner, Ferit, so entries do not repeat it.
 
 ## Plugin marketplace
 
@@ -20,9 +20,9 @@ The repository is an installable marketplace for Claude Code and Codex. `.claude
 
 ## Website
 
-The site is one page. `scripts/build.py` reads the title, tagline, tool order, labels, credit and public address from the README and the assessments from the linked entries, fills `site/template.html`, and writes the static site to `dist/`. Each build empties `dist/` first, so retired files are never deployed. It needs only Python's standard library.
+The site is one page. `scripts/build.py` reads the title, tagline, tool order, credit and public address from the README and the assessments from the linked entries, fills `site/template.html`, and writes the static site to `dist/`. Each build empties `dist/` first, so retired files are never deployed. It needs only Python's standard library.
 
-For each tool the page shows the opening paragraph and how to get the tool: everything in the entry's last section up to its first list, then that list's first link, which becomes a button when there is no command to copy. Its label is the first sentence of the README's definition of Built or Curated. The reasons, uses and limits sit in one native `details` element, so they work without the script. Other sections, and the rest of the links, are read in the repository. A tool may have a drawing at `site/pictures/<entry name>.svg`; without one, the space stays empty. Each tool's `id` is its entry's file name, and published plugin manifests link to those ids, so renaming an entry breaks links.
+For each tool the page shows the opening paragraph and how to get the tool: everything in the entry's last section up to its first list, then that list's first link, which becomes a button when there is no command to copy. The reasons, uses and limits sit in one native `details` element, so they work without the script. Other sections, and the rest of the links, are read in the repository. A tool may have a drawing at `site/pictures/<entry name>.svg`; without one, the space stays empty. Each tool's `id` is its entry's file name, and published plugin manifests link to those ids, so renaming an entry breaks links.
 
 The renderer supports paragraphs, flat lists, fenced commands, and inline links, emphasis and code. It escapes authored text and rejects executable link schemes. It is deliberately not a general Markdown engine.
 

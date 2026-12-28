@@ -1,7 +1,5 @@
 # Linear Work Tree
 
-**Relationship: Curated.** This entry highlights the hosted app. Authorship and maintenance are not claimed by this collection.
-
 Your Linear initiatives, projects, milestones and open assigned issues in one tree you can fold. You see what each issue is for, along with its status, priority, estimate and due date.
 
 ## Why it earns a place
@@ -21,8 +19,6 @@ Fold it to projects for an overview, unfold a branch for detail, or search by ti
 Without a Linear connection, the app shows made-up example data, labelled as such.
 
 It covers open issues assigned to you, not the whole workspace. Its summary adds up issues and estimated points; it does not forecast when they will be done.
-
-I checked folding, unfolding and search with the example data, but not the signed-in Linear connection. I found no source repository or licence.
 
 ## Open it
 

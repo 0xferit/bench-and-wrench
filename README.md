@@ -1,21 +1,14 @@
 # Ferit's Bench and Wrench
 
-Developer tools I build or pick, with a plain note on where each one stops.
+Developer tools I build and maintain, with a plain note on where each one stops.
 
-A personal collection of tools I build or curate. Each entry explains the problem a tool solves, why it earns a place, and where its limits are.
+A personal collection of my own tools. Each entry explains the problem a tool solves, why it earns a place, and where its limits are.
 
 ## On the bench
 
 - [Live Gantt](tools/live-gantt.md): development progress and estimated milestone completion in Claude Code.
 - [Linear Work Tree](tools/linear-work-tree.md): initiatives, projects, milestones, and assigned issues in one navigable hierarchy.
 - [Solidity Storage Optimizer](tools/solidity-storage-optimizer.md): fewer and reused storage slots in Solidity contracts.
-
-## What the labels mean
-
-- **Built:** I build and maintain this tool. The entry links to its source and credits collaborators.
-- **Curated:** I picked this tool but do not maintain it. Support and releases remain with the upstream project.
-
-A curated entry claims neither authorship nor maintenance.
 
 ## What belongs here
 

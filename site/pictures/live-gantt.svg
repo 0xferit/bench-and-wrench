@@ -1,0 +1,7 @@
+<svg viewBox="0 0 320 200" aria-hidden="true">
+<path class="hair" d="M24 24V176M92 24V176M160 24V176M228 24V176M296 24V176"/>
+<path class="ink" d="M24 34h84v22H24zM72 72h104v22H72z"/>
+<path class="hot" d="M108 110h92v22h-92z"/>
+<path class="out" d="M201 111h54v20h-54zM201 149h94v20h-94z"/>
+<path class="now" d="M200 14V186"/>
+</svg>

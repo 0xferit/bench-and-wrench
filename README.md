@@ -49,8 +49,6 @@ Start a new session after installation. Live Gantt's task planning and timeline 
 
 Live Gantt is fetched from its upstream release at a pinned commit. Solidity Workbench is an original package whose source is in [plugins/solidity-workbench](plugins/solidity-workbench). Linear Work Tree remains a hosted website, not an installable plugin. Adding this marketplace does not install every entry automatically.
 
-Solidity Workbench is also listed in [Anthropic's plugin directory](https://claude.ai/directory). A plugin added there belongs to your Claude account, and Claude Code loads it without this marketplace.
-
 ### Maintaining the marketplace
 
 Edit [.claude-plugin/marketplace.json](.claude-plugin/marketplace.json) to add a plugin or update its release. Keep upstream sources pinned to full commit hashes, and keep their authorship and licenses intact. Review an update before changing the pin; marketplace refreshes must not silently select a moving upstream branch.
@@ -82,9 +80,7 @@ Commit the source and generated catalog together. [.agents/plugins/marketplace.j
 
 ## Website
 
-The website is generated from the catalog entries above. Edit the Markdown entries to update the tool descriptions, assessments, and links.
-
-The site's look is the drawing-sheet design system, documented in [DESIGN.md](DESIGN.md) and published on the site as the design-system page. Its tokens live in `site/style.css`; the build checks the documented contrast pairs against them.
+The website is generated from the catalog entries above. Edit the Markdown entries to update the tool descriptions, assessments, install commands, and links. [DESIGN.md](DESIGN.md) explains the site's look.
 
 Build with Python's standard library, then serve the generated page locally:
 

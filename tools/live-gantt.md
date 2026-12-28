@@ -28,7 +28,13 @@ The [progress and timeline improvements](https://github.com/0xferit/live-gantt/p
 
 ## Get it
 
-- [Source and installation instructions](https://github.com/0xferit/live-gantt)
+```text
+/plugin install live-gantt --marketplace 0xferit/bench-and-wrench
+```
+
+This needs Claude Code 2.1.275 or later. Restart Claude Code, then run `/live-gantt:open` to set up the chart.
+
+- [Source and setup](https://github.com/0xferit/live-gantt)
 - [Latest release](https://github.com/0xferit/live-gantt/releases/latest)
 - [Report an issue upstream](https://github.com/0xferit/live-gantt/issues)
 - [Privacy and local data handling](https://github.com/0xferit/live-gantt#privacy)

@@ -22,15 +22,17 @@ For how the collection is organized, see [ARCHITECTURE.md](ARCHITECTURE.md).
 
 **Ferit's Bench and Wrench** is also an installable plugin marketplace. Its identifier is `bench-and-wrench`; Claude requires a name without spaces or apostrophes. Codex displays the full title.
 
-In Claude Code, run:
+It works in Claude Code and in Codex. Run the commands for the one you use in a terminal.
 
-```text
-/plugin marketplace add 0xferit/bench-and-wrench
-/plugin install live-gantt@bench-and-wrench
-/plugin install solidity-workbench@bench-and-wrench
+Claude Code:
+
+```sh
+claude plugin marketplace add 0xferit/bench-and-wrench
+claude plugin install live-gantt@bench-and-wrench
+claude plugin install solidity-workbench@bench-and-wrench
 ```
 
-In the Codex command-line interface, run:
+Codex:
 
 ```sh
 codex plugin marketplace add 0xferit/bench-and-wrench
@@ -38,7 +40,7 @@ codex plugin add live-gantt@bench-and-wrench
 codex plugin add solidity-workbench@bench-and-wrench
 ```
 
-Start a new session after installation. Live Gantt's task planning and timeline read **Claude Code sessions**. Installing its skills in Codex does not add tracking of Codex tasks. See the [Live Gantt field notes](tools/live-gantt.md) for requirements and limitations. Solidity Workbench holds one skill, Solidity Storage Optimizer, which works in both hosts as `solidity-workbench:storage-optimizer`; it needs a Foundry project, and its [field notes](tools/solidity-storage-optimizer.md) say where it stops.
+Start a new session after installation. Live Gantt charts Claude Code and Codex sessions; its finish forecasts and plan reminders are for Claude Code, because Codex plans carry no estimates. See the [Live Gantt field notes](tools/live-gantt.md) for requirements and limitations. Solidity Workbench holds one skill, Solidity Storage Optimizer, which works in both hosts as `solidity-workbench:storage-optimizer`; it needs a Foundry project, and its [field notes](tools/solidity-storage-optimizer.md) say where it stops.
 
 Live Gantt is fetched from its upstream release at a pinned commit. Solidity Workbench is an original package whose source is in [plugins/solidity-workbench](plugins/solidity-workbench). Linear Work Tree remains a hosted website, not an installable plugin. Adding this marketplace does not install every entry automatically.
 

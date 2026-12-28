@@ -135,13 +135,17 @@ class WebsiteBuildTests(unittest.TestCase):
             homepage = json.loads(manifest.read_text())["homepage"]
             self.assertIn(f'id="{homepage.split("#")[1]}"', page)
 
-    def test_install_commands_name_plugins_in_the_marketplace_and_copy_as_written(self):
+    def test_every_plugin_shows_install_commands_for_claude_code_and_codex(self):
         result = self.build()
         self.assertEqual(result.returncode, 0, result.stderr)
         page = (self.root / "dist/index.html").read_text()
-        commands = [re.sub(r"<[^>]+>", "", code) for code in re.findall(r'<div class="command"><pre><code>(.*?)</code>', page)]
-        plugins = json.loads((ROOT / ".claude-plugin/marketplace.json").read_text())["plugins"]
-        self.assertEqual(commands, [f"/plugin install {plugin['name']} --marketplace 0xferit/bench-and-wrench" for plugin in plugins])
+        blocks = re.findall(r'<div class="command"><p class="command-label">(.*?)</p><pre><code>(.*?)</code>', page, re.DOTALL)
+        shown = [(host, re.sub(r"<[^>]+>", "", code)) for host, code in blocks]
+        expected = []
+        for plugin in json.loads((ROOT / ".claude-plugin/marketplace.json").read_text())["plugins"]:
+            for host, tool, verb in (("Claude Code", "claude", "install"), ("Codex", "codex", "add")):
+                expected.append((host, f"{tool} plugin marketplace add 0xferit/bench-and-wrench\n{tool} plugin {verb} {plugin['name']}@bench-and-wrench"))
+        self.assertEqual(shown, expected)
 
     def test_credit_and_public_address_come_from_the_readme(self):
         readme = self.root / "README.md"

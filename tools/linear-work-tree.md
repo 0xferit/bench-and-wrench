@@ -22,6 +22,6 @@ It covers open issues assigned to you, not the whole workspace. Its summary adds
 
 ## Open it
 
-To load your own work, choose **Connect Linear** in the app and approve read access.
+It runs in your browser, so there is nothing to install in Claude Code or Codex. To load your own work, choose **Connect Linear** in the app and approve read access.
 
 - [Open Linear Work Tree](https://linear-work-tree.pplx.app/)

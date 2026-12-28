@@ -1,6 +1,6 @@
 # Live Gantt
 
-See a Claude Code session as a live timeline in your browser: what is running, what is waiting, which agents are at work, and when each milestone should finish. It reads files on your computer and sends nothing anywhere.
+See a Claude Code or Codex session as a live timeline in your browser: what is running, what is waiting and which agents are at work. For Claude Code, it also forecasts when each milestone should finish. It reads files on your computer and sends nothing anywhere.
 
 ## Why it earns a place
 
@@ -8,17 +8,17 @@ Long-running work is hard to follow in a stream of messages. Live Gantt puts the
 
 ## When it is useful
 
-- Following a long Claude Code plan without rereading the conversation.
+- Following a long plan without rereading the conversation.
 - Seeing which task each agent or background run belongs to.
 - Spotting blocked tasks, missing estimates and work that has gone quiet.
 
 ## Limits to understand
 
-Finish times are estimates, not promises. They are only as good as the estimates and progress reports in the task list.
+Finish times are estimates, not promises. They are only as good as the estimates and progress reports in the task list. Codex plans carry no estimates, so Codex sessions show steps and activity but no finish times.
 
-It needs macOS or Linux and Python 3.11 or later. It reads local Claude Code files that are not a public interface, so a Claude Code update can break parts of the chart for a while. It does not cover Claude web chat or Cowork.
+It needs macOS or Linux and Python 3.11 or later. It reads local Claude Code and Codex files that are not a public interface, so an update to either can break parts of the chart for a while. It does not cover web chats or Cowork.
 
-Once set up, it reminds Claude to keep the plan current, and can hold a turn open to ask for a fix, at most once every five minutes. You can turn the reminders off.
+In Claude Code, once set up, it reminds Claude to keep the plan current, and can hold a turn open to ask for a fix, at most once every five minutes. You can turn the reminders off.
 
 ## Work behind the highlight
 
@@ -26,11 +26,21 @@ The [progress and timeline improvements](https://github.com/0xferit/live-gantt/p
 
 ## Get it
 
-```text
-/plugin install live-gantt --marketplace 0xferit/bench-and-wrench
+Claude Code:
+
+```sh
+claude plugin marketplace add 0xferit/bench-and-wrench
+claude plugin install live-gantt@bench-and-wrench
 ```
 
-Restart Claude Code, then run `/live-gantt:open` to set up the chart.
+Codex:
+
+```sh
+codex plugin marketplace add 0xferit/bench-and-wrench
+codex plugin add live-gantt@bench-and-wrench
+```
+
+Start a new session and ask Claude or Codex to open Live Gantt. In Claude Code, you can also run `/live-gantt:open`. The first time, it offers to set up the chart.
 
 - [Source and setup](https://github.com/0xferit/live-gantt)
 - [Latest release](https://github.com/0xferit/live-gantt/releases/latest)

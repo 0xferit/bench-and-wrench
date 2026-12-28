@@ -24,11 +24,21 @@ It needs a Foundry project on Solidity 0.8.25 or later, and never installs the l
 
 ## Get it
 
-```text
-/plugin install solidity-workbench --marketplace 0xferit/bench-and-wrench
+Claude Code:
+
+```sh
+claude plugin marketplace add 0xferit/bench-and-wrench
+claude plugin install solidity-workbench@bench-and-wrench
 ```
 
-This installs Solidity Workbench, the plugin that holds the skill. Then ask Claude to reduce the storage cost of a contract. It shows you a plan before it edits anything.
+Codex:
+
+```sh
+codex plugin marketplace add 0xferit/bench-and-wrench
+codex plugin add solidity-workbench@bench-and-wrench
+```
+
+This installs Solidity Workbench, the plugin that holds the skill. Start a new session and ask Claude or Codex to reduce the storage cost of a contract. It shows you a plan before it edits anything.
 
 - [Skill source](https://github.com/0xferit/bench-and-wrench/tree/main/plugins/solidity-workbench)
 - [uint-quantization-lib](https://github.com/0xferit/uint-quantization-lib), which quantizes values that exact types cannot fit

@@ -62,17 +62,29 @@ def _blocks(text):
     return blocks
 
 
+def _command(label, commands):
+    # Each word is a span so that a command wraps only at its spaces, and each command is a line of its own.
+    lines = "\n".join(
+        '<span class="line">' + re.sub(r"\S+", lambda word: f"<span>{html.escape(word.group())}</span>", line)
+        for line in commands.splitlines()
+    ).replace("\n", "\n</span>") + "</span>"
+    heading = f'<p class="command-label">{_prose(label)}</p>' if label else ""
+    return f'<div class="command">{heading}<pre><code>{lines}</code></pre></div>'
+
+
 def _render(blocks):
     output = []
-    for kind, value in blocks:
-        if kind == "p":
-            output.append(f"<p>{_inline(value)}</p>")
+    label = ""
+    for at, (kind, value) in enumerate(blocks):
+        if kind == "command":
+            output.append(_command(label, value))
+            label = ""
         elif kind == "ul":
             output.append("<ul>" + "".join(f"<li>{_inline(item)}</li>" for item in value) + "</ul>")
+        elif value.endswith(":") and blocks[at + 1:at + 2] and blocks[at + 1][0] == "command":
+            label = value[:-1]
         else:
-            # Each word is a span so that a command wraps only at its spaces.
-            words = re.sub(r"\S+", lambda word: f"<span>{html.escape(word.group())}</span>", value)
-            output.append(f'<div class="command"><pre><code>{words}</code></pre></div>')
+            output.append(f"<p>{_inline(value)}</p>")
     return "".join(output)
 
 

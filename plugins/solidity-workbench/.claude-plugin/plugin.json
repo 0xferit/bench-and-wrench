@@ -1,11 +1,11 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
   "name": "solidity-workbench",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "Solidity skills for coding agents. Solidity Storage Optimizer reduces what a contract pays for storage: fewer slots per record, and freed slots reused.",
   "author": {
-    "name": "Ferit",
-    "url": "https://github.com/0xferit"
+    "name": "Alkindi",
+    "url": "https://www.alkindi.pt/"
   },
   "homepage": "https://bench-and-wrench.0xferit.workers.dev/#solidity-storage-optimizer",
   "repository": "https://github.com/0xferit/bench-and-wrench",

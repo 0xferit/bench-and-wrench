@@ -42,6 +42,8 @@ codex plugin add live-gantt@bench-and-wrench
 
 Start a new session, then enter `/live-gantt:open` in Claude Code or `$live-gantt:open` in Codex. The first time, it asks before setting up the chart.
 
+Live Gantt is also in Anthropic's plugin directory. Add it at [claude.ai/plugins](https://claude.ai/plugins), and Claude Code downloads it if you sign in with the same account. The version there can be older than this one.
+
 - [Source and setup](https://github.com/0xferit/live-gantt)
 - [Latest release](https://github.com/0xferit/live-gantt/releases/latest)
 - [Report an issue](https://github.com/0xferit/live-gantt/issues)

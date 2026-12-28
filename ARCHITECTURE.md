@@ -18,6 +18,10 @@ The repository is an installable marketplace for Claude Code and Codex. `.claude
 
 `scripts/build_marketplace.py` derives `.agents/plugins/marketplace.json` from that catalog and the README title. The generated file adds Codex's display name and opt-in installation policy. It is tracked so a fresh clone works without a build step. Its check mode detects drift without rewriting files. The two host formats exist because Claude's catalog has no marketplace display-name field and Codex has its own presentation and installation-policy fields; their plugin identities and source pins have one authored definition.
 
+## Brand
+
+`brand/` holds the identity shared by every tool: the guide, colours and type, one silhouette per tool, and the script that draws icons, logos and share cards from them. The drawn files are committed so other repositories can copy them without running anything. The folder is also an agent skill; `.claude/skills` and `.agents/skills` link to it so Claude Code and Codex read the same text. It is for people working on these tools and is not in the marketplace. The website does not use it yet.
+
 ## Website
 
 The site is one page. `scripts/build.py` reads the title, tagline, tool order and public address from the README and the assessments from the linked entries, fills `site/template.html`, and writes the static site to `dist/`. Each build empties `dist/` first, so retired files are never deployed. It needs only Python's standard library.

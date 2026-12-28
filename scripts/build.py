@@ -161,7 +161,6 @@ def _build(root):
         "repository_url": REPOSITORY_URL,
         "site_address": html.escape(address.rstrip("/") + "/"),
         "tools": "\n".join(_tool(root, path) for path in catalog),
-        "credit": _inline(" ".join(sections["Credits"].split())),
         "theme_brand": palette["brand"],
         "theme_ink": palette["ink"],
         "theme_paper": palette["paper"],

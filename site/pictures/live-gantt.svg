@@ -1,7 +1,9 @@
-<svg viewBox="23 14 274 172" aria-hidden="true">
-<path class="hair" d="M24 24V176M92 24V176M160 24V176M228 24V176M296 24V176"/>
-<path class="ink" d="M24 34h84v22H24zM72 72h104v22H72z"/>
-<path class="hot" d="M108 110h92v22h-92z"/>
-<path class="out" d="M201 111h54v20h-54zM201 149h94v20h-94z"/>
-<path class="now" d="M200 14V186"/>
+<svg viewBox="0 0 400 300" aria-hidden="true">
+<path class="hair" d="M60 56V244M130 56V244M200 56V244M270 56V244M340 56V244"/>
+<rect class="ink" x="60" y="70" width="96" height="26" rx="8"/>
+<rect class="ink" x="108" y="114" width="118" height="26" rx="8"/>
+<rect class="soft" x="156" y="158" width="150" height="26" rx="8"/>
+<path class="hot" d="M164 158h78v26h-78a8 8 0 0 1-8-8v-10a8 8 0 0 1 8-8Z"/>
+<rect class="soft" x="242" y="202" width="98" height="26" rx="8"/>
+<path class="now" d="M242 52V248"/><circle class="hot" cx="242" cy="50" r="6"/>
 </svg>

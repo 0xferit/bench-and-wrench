@@ -31,11 +31,17 @@
       <p>{{tagline}}</p>
     </div>
     <svg class="spanner" viewBox="112 90 994 230" aria-hidden="true">
-      <defs><path id="spanner" fill-rule="evenodd" d="M325.5 178 912.3 182A92 92 0 0 1 1085.3 160H1012.5V240H1085.3A92 92 0 0 1 912.3 218L325.5 222A98 98 0 1 1 325.5 178ZM284 200 257 153.2H203L176 200 203 246.8H257Z"/><clipPath id="spanner-clip"><use href="#spanner"/></clipPath></defs>
-      <use class="spanner-cast" href="#spanner" x="10" y="16"/>
+      <defs>
+        <path id="spanner" fill-rule="evenodd" d="M325.5 178 912.3 182A92 92 0 0 1 1085.3 160H1012.5V240H1085.3A92 92 0 0 1 912.3 218L325.5 222A98 98 0 1 1 325.5 178ZM284 200 257 153.2H203L176 200 203 246.8H257Z"/>
+        <clipPath id="spanner-clip"><use href="#spanner"/></clipPath>
+        <linearGradient id="steel" gradientUnits="userSpaceOnUse" x1="0" y1="100" x2="0" y2="300"><stop stop-color="#fffefb"/><stop offset=".5" stop-color="#efece5"/><stop offset="1" stop-color="#bfbab0"/></linearGradient>
+        <linearGradient id="groove" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#b3aea3"/><stop offset="1" stop-color="#dedad1"/></linearGradient>
+      </defs>
+      <use class="spanner-cast" href="#spanner" x="6" y="18"/>
       <use class="spanner-body" href="#spanner"/>
-      <g clip-path="url(#spanner-clip)"><path class="spanner-shade" d="M112 200H1106V320H112Z"/><circle class="spanner-ring" cx="230" cy="200" r="78"/></g>
-      <path class="spanner-groove" d="M372 200H862"/>
+      <g clip-path="url(#spanner-clip)"><use class="spanner-edge" href="#spanner"/></g>
+      <circle class="spanner-ring" cx="230" cy="200" r="76"/>
+      <rect class="spanner-groove" x="380" y="193" width="470" height="14" rx="7"/>
     </svg>
   </header>
   <main id="tools" aria-label="Tools">
@@ -43,7 +49,7 @@
   </main>
   <footer>
     <p class="links"><a href="{{repository_url}}">Source on GitHub</a><a href="{{repository_url}}/issues">Report a problem</a></p>
-    <p>No cookies, analytics or third-party requests. {{credit}}</p>
+    <p>No cookies, analytics or third-party requests.</p>
   </footer>
 </body>
 </html>

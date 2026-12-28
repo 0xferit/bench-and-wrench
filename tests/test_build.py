@@ -147,14 +147,13 @@ class WebsiteBuildTests(unittest.TestCase):
                 expected.append((host, f"{tool} plugin marketplace add 0xferit/bench-and-wrench\n{tool} plugin {verb} {plugin['name']}@bench-and-wrench"))
         self.assertEqual(shown, expected)
 
-    def test_credit_and_public_address_come_from_the_readme(self):
+    def test_public_address_comes_from_the_readme(self):
         readme = self.root / "README.md"
         text = readme.read_text().replace("https://bench-and-wrench.0xferit.workers.dev/", "https://example.test/bench/")
-        readme.write_text(re.sub(r"(## Credits\n\n)[^\n]+", r"\1A boundary credit.", text))
+        readme.write_text(text)
         result = self.build()
         self.assertEqual(result.returncode, 0, result.stderr)
         page = (self.root / "dist/index.html").read_text()
-        self.assertIn("A boundary credit.", page)
         self.assertIn('<meta property="og:image" content="https://example.test/bench/assets/og-image.png">', page)
 
     def test_theme_and_favicon_colours_come_from_the_light_palette(self):
@@ -168,7 +167,7 @@ class WebsiteBuildTests(unittest.TestCase):
 
     def test_text_contrast_is_at_least_four_and_a_half_to_one_in_both_palettes(self):
         for scheme in palettes():
-            for text, ground in (("ink", "paper"), ("muted", "paper"), ("ink", "command"), ("paper", "ink"), ("on-brand", "brand")):
+            for text, ground in (("ink", "paper"), ("muted", "paper"), ("ink", "panel"), ("muted", "panel"), ("paper", "ink"), ("on-brand", "brand"), ("on-brand", "brand-deep")):
                 darker, lighter = sorted(luminance(scheme[name]) for name in (text, ground))
                 self.assertGreaterEqual((lighter + 0.05) / (darker + 0.05), 4.5, f"--{text} on --{ground}")
 

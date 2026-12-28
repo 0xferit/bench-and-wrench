@@ -102,7 +102,3 @@ Pushing to `main` deploys. The `site` workflow runs the checks above and the bui
 A pull request from a branch of this repository gets a preview once its checks pass. The `preview` workflow publishes it at `https://pr-<number>-bench-and-wrench.0xferit.workers.dev/`, keeps the link in one comment on the pull request, and updates both on every push. To publish one by hand, run that workflow from `main` with the pull request's number.
 
 The existing private ChatGPT Site remains a separate preview snapshot. Its identity is recorded in [.openai/hosting.json](.openai/hosting.json); deploying to Cloudflare does not update that preview.
-
-## Credits
-
-Site design based on the Heron AI website by Bearplus, used with permission.

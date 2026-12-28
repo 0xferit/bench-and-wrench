@@ -1,26 +1,24 @@
 # Live Gantt
 
-**Relationship: Built.** I build and maintain Live Gantt. Its source, releases, and issue tracker live in the 0xferit/live-gantt repository linked below; this entry does not duplicate them.
-
-Live Gantt shows a Claude Code or Codex development plan as a local timeline, with tasks, agents, dependencies, milestone progress, and estimated finish times.
+See a Claude Code or Codex session as a live timeline in your browser: what is running, what is waiting, which agents are at work, and when each milestone should finish. It reads files on your computer and sends nothing anywhere.
 
 ## Why it earns a place
 
-Long-running development work is hard to assess from a stream of messages. Live Gantt puts the plan and recorded activity together so you can see what has finished, what is running, what is waiting, and when each milestone may be done.
-
-Its progress overview keeps independent milestones separate and makes missing estimates, stale plans, and connection loss visible. Those distinctions matter when deciding whether an apparent finish time deserves trust.
+Long-running work is hard to follow in a stream of messages. Live Gantt puts the plan and the recorded activity in one view, and it shows missing estimates, stale plans and lost connections instead of hiding them. That tells you how far to trust a finish time.
 
 ## When it is useful
 
-- Following a multi-step plan without reconstructing its status from the conversation.
-- Seeing how agents and external runs relate to planned work.
-- Spotting dependencies, missing estimates, and progress reports that need attention.
+- Following a long plan without rereading the conversation.
+- Seeing which task each agent or background run belongs to.
+- Spotting blocked tasks, missing estimates and work that has gone quiet.
 
 ## Limits to understand
 
-Finish times are planning estimates, not guarantees. Their usefulness depends on the task estimates and progress reports being kept current. Completing the planned tasks does not mean every possible piece of development work is finished.
+Finish times are estimates, not promises. They are only as good as the estimates and progress reports in the task list. In Codex, ask it to plan with Live Gantt: Codex's built-in plan tool holds no estimates, so it gives no finish times.
 
-Live Gantt requires Claude Code or Codex on macOS or Linux, and Python 3.11 or later. It reads their local session files, whose formats are not a stable public interface, so compatibility can change when either one changes. Codex plans appear with estimates when Codex plans with Live Gantt's skill; its built-in plan tool holds none. Reminders to keep a plan current during a session exist only in Claude Code. It is not a progress tracker for Claude web chat or Cowork.
+It needs macOS or Linux and Python 3.11 or later. It reads local Claude Code and Codex files that are not a public interface, so an update to either can break parts of the chart for a while. It does not cover web chats or Cowork.
+
+Reminders during a session are only in Claude Code. Once the chart is set up, they ask Claude to keep the plan current, and can hold a turn open for a fix, at most once every five minutes. You can turn them off. Codex is told what is missing only when it publishes a plan.
 
 ## Work behind the highlight
 
@@ -28,25 +26,25 @@ The [progress and timeline improvements](https://github.com/0xferit/live-gantt/p
 
 ## Get it
 
-In Claude Code:
+Claude Code:
 
-```text
-/plugin marketplace add 0xferit/bench-and-wrench
-/plugin install live-gantt@bench-and-wrench
+```sh
+claude plugin marketplace add 0xferit/bench-and-wrench
+claude plugin install live-gantt@bench-and-wrench
 ```
 
-In Codex:
+Codex:
 
 ```sh
 codex plugin marketplace add 0xferit/bench-and-wrench
 codex plugin add live-gantt@bench-and-wrench
 ```
 
-Start a new session, then enter `/live-gantt:open` in Claude Code or `$live-gantt:open` in Codex.
+Start a new session, then enter `/live-gantt:open` in Claude Code or `$live-gantt:open` in Codex. The first time, it asks before setting up the chart.
 
-- [Source and installation instructions](https://github.com/0xferit/live-gantt)
+- [Source and setup](https://github.com/0xferit/live-gantt)
 - [Latest release](https://github.com/0xferit/live-gantt/releases/latest)
-- [Report an issue upstream](https://github.com/0xferit/live-gantt/issues)
+- [Report an issue](https://github.com/0xferit/live-gantt/issues)
 - [Privacy and local data handling](https://github.com/0xferit/live-gantt#privacy)
 
-The upstream project offers a choice of the MIT or Apache License, Version 2.0. Live Gantt runs locally and has no analytics, remote assets, or outbound requests.
+Live Gantt offers a choice of the MIT or Apache License, Version 2.0. It runs locally and has no analytics, remote assets, or outbound requests.

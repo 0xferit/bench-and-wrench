@@ -1,7 +1,7 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
   "name": "bench-and-wrench",
-  "description": "Curated tools and skills for software development.",
+  "description": "Tools and skills for software development, built and maintained by Ferit.",
   "owner": {
     "name": "Ferit",
     "url": "https://bench-and-wrench.0xferit.workers.dev/"

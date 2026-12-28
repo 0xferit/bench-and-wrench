@@ -1,21 +1,14 @@
 # Ferit's Bench and Wrench
 
-Software tools, chosen with care.
+Developer tools I build and maintain, with a plain note on where each one stops.
 
-A personal collection of tools I build or curate. Each entry explains the problem a tool solves, why it earns a place, and where its limits are. The aim is useful judgment backed by working software.
+A personal collection of my own tools. Each entry explains the problem a tool solves, why it earns a place, and where its limits are.
 
 ## On the bench
 
 - [Live Gantt](tools/live-gantt.md): development progress and estimated milestone completion in Claude Code and Codex.
 - [Linear Work Tree](tools/linear-work-tree.md): initiatives, projects, milestones, and assigned issues in one navigable hierarchy.
 - [Solidity Storage Optimizer](tools/solidity-storage-optimizer.md): fewer and reused storage slots in Solidity contracts.
-
-## What the labels mean
-
-- **Built:** I build and maintain the tool. The entry links to its source and credits collaborators.
-- **Curated:** I selected and documented the tool here. Support and releases remain with the upstream project.
-
-A curated entry claims neither authorship nor maintenance.
 
 ## What belongs here
 
@@ -29,15 +22,17 @@ For how the collection is organized, see [ARCHITECTURE.md](ARCHITECTURE.md).
 
 **Ferit's Bench and Wrench** is also an installable plugin marketplace. Its identifier is `bench-and-wrench`; Claude requires a name without spaces or apostrophes. Codex displays the full title.
 
-In Claude Code, run:
+It works in Claude Code and in Codex. Run the commands for the one you use in a terminal.
 
-```text
-/plugin marketplace add 0xferit/bench-and-wrench
-/plugin install live-gantt@bench-and-wrench
-/plugin install solidity-workbench@bench-and-wrench
+Claude Code:
+
+```sh
+claude plugin marketplace add 0xferit/bench-and-wrench
+claude plugin install live-gantt@bench-and-wrench
+claude plugin install solidity-workbench@bench-and-wrench
 ```
 
-In the Codex command-line interface, run:
+Codex:
 
 ```sh
 codex plugin marketplace add 0xferit/bench-and-wrench
@@ -45,9 +40,9 @@ codex plugin add live-gantt@bench-and-wrench
 codex plugin add solidity-workbench@bench-and-wrench
 ```
 
-Start a new session after installation. Live Gantt plans and charts work in both hosts: enter `/live-gantt:open` in Claude Code or `$live-gantt:open` in Codex to set up the chart. See the [Live Gantt field notes](tools/live-gantt.md) for requirements and limitations. Solidity Workbench holds one skill, Solidity Storage Optimizer, which works in both hosts as `solidity-workbench:storage-optimizer`; it needs a Foundry project, and its [field notes](tools/solidity-storage-optimizer.md) say where it stops.
+Start a new session after installation. Live Gantt charts and forecasts work in both hosts: enter `/live-gantt:open` in Claude Code or `$live-gantt:open` in Codex to set up the chart. Its reminders during a session are only in Claude Code. See the [Live Gantt field notes](tools/live-gantt.md) for requirements and limitations. Solidity Workbench holds one skill, Solidity Storage Optimizer, which works in both hosts as `solidity-workbench:storage-optimizer`; it needs a Foundry project, and its [field notes](tools/solidity-storage-optimizer.md) say where it stops.
 
-Live Gantt is fetched from its upstream release at a pinned commit. Solidity Workbench is an original package whose source is in [plugins/solidity-workbench](plugins/solidity-workbench). Linear Work Tree remains a hosted website, not an installable plugin. Adding this marketplace does not install every entry automatically or submit it to either provider's official directory.
+Live Gantt is fetched from its upstream release at a pinned commit. Solidity Workbench is an original package whose source is in [plugins/solidity-workbench](plugins/solidity-workbench). Linear Work Tree remains a hosted website, not an installable plugin. Adding this marketplace does not install every entry automatically.
 
 ### Maintaining the marketplace
 
@@ -80,9 +75,7 @@ Commit the source and generated catalog together. [.agents/plugins/marketplace.j
 
 ## Website
 
-The website is generated from the catalog entries above. Edit the Markdown entries to update the tool descriptions, assessments, and links.
-
-The site's look is the drawing-sheet design system, documented in [DESIGN.md](DESIGN.md) and published on the site as the design-system page. Its tokens live in `site/style.css`; the build checks the documented contrast pairs against them.
+The website is generated from the catalog entries above. Edit the Markdown entries to update the tool descriptions, assessments, install commands, and links. [DESIGN.md](DESIGN.md) explains the site's look.
 
 Build with Python's standard library, then serve the generated page locally:
 

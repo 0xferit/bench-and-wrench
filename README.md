@@ -104,6 +104,8 @@ The public website is [bench-and-wrench.0xferit.workers.dev](https://bench-and-w
 
 Pushing to `main` deploys. The `site` workflow runs the checks above and the build on every pull request, and on a push to `main` it then rebuilds `dist/` and uploads it to the existing Worker with Wrangler, which serves static assets without a Worker script. Unknown paths return a not-found response instead of the homepage. The deploy job runs in the `production` environment and reads one repository secret, `CLOUDFLARE_API_TOKEN`, a Cloudflare API token limited to editing the `bench-and-wrench` Worker. To deploy by hand, run the same build and `wrangler deploy --assets dist` with the same account.
 
+A pull request from a branch of this repository gets a preview once its checks pass. The `preview` workflow publishes it at `https://pr-<number>-bench-and-wrench.0xferit.workers.dev/`, keeps the link in one comment on the pull request, and updates both on every push. To publish one by hand, run that workflow from `main` with the pull request's number.
+
 The existing private ChatGPT Site remains a separate preview snapshot. Its identity is recorded in [.openai/hosting.json](.openai/hosting.json); deploying to Cloudflare does not update that preview.
 
 ## Credits

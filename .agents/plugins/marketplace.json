@@ -9,8 +9,8 @@
       "source": {
         "source": "url",
         "url": "https://github.com/0xferit/live-gantt.git",
-        "ref": "live-gantt--v0.11.2",
-        "sha": "6e1453d9a0b92dbd7308a8a5e096ec08a2f47f4c"
+        "ref": "live-gantt--v1.0.0",
+        "sha": "7efcc0cc7771d92227f88f88b0c4e0bf8953c29e"
       },
       "policy": {
         "installation": "AVAILABLE",

@@ -40,6 +40,7 @@ The skill makes the agent:
 - Install a library. It prints the command and stops.
 - Round a value, or change what callers see, without your approval.
 - Promise a saving. It reports what it measured, including when that is nothing.
+- Touch a wallet, a private key or funds. It is a development tool: it edits contract source and runs local builds and tests. It never deploys a contract, and never signs or sends a transaction.
 
 ### What it runs
 

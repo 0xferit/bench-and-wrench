@@ -20,7 +20,7 @@ The repository is an installable marketplace for Claude Code and Codex. `.claude
 
 ## Website
 
-The site is one page. `scripts/build.py` reads the title, tagline, tool order, credit and public address from the README and the assessments from the linked entries, fills `site/template.html`, and writes the static site to `dist/`. Each build empties `dist/` first, so retired files are never deployed. It needs only Python's standard library.
+The site is one page. `scripts/build.py` reads the title, tagline, tool order and public address from the README and the assessments from the linked entries, fills `site/template.html`, and writes the static site to `dist/`. Each build empties `dist/` first, so retired files are never deployed. It needs only Python's standard library.
 
 For each tool the page shows the opening paragraph and how to get the tool: everything in the entry's last section up to its first list, then that list's first link, which becomes a button when there is no command to copy. A line such as `Codex:` right before a command becomes its label. The reasons, uses and limits sit in one native `details` element, so they work without the script. Other sections, and the rest of the links, are read in the repository. A tool may have a drawing at `site/pictures/<entry name>.svg`; without one, the space stays empty. Each tool's `id` is its entry's file name, and published plugin manifests link to those ids, so renaming an entry breaks links.
 

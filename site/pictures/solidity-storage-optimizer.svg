@@ -1,7 +1,8 @@
-<svg viewBox="23 24 274 157" aria-hidden="true">
-<path class="out" d="M25 25h270v26H25zM25 63h270v26H25zM25 101h270v26H25z"/>
-<path class="faint" d="M25 25h92v26H25zM25 63h58v26H25zM25 101h112v26H25z"/>
-<path class="line" d="M160 132v12m-7-7 7 8 7-8"/>
-<path class="ink" d="M24 152h92v28H24zM176 152h120v28H176z"/>
-<path class="hot" d="M117 152h58v28h-58z"/>
+<svg viewBox="0 0 400 300" aria-hidden="true">
+<g class="sheet"><rect x="60" y="54" width="280" height="30" rx="8"/><rect x="60" y="94" width="280" height="30" rx="8"/><rect x="60" y="134" width="280" height="30" rx="8"/></g>
+<rect class="ink" x="60" y="54" width="104" height="30" rx="8"/>
+<rect class="hot" x="60" y="94" width="62" height="30" rx="8"/>
+<rect class="ink" x="60" y="134" width="108" height="30" rx="8"/>
+<path class="line" d="M200 178v20m-8-8 8 8 8-8"/>
+<rect class="ink" x="60" y="212" width="104" height="34" rx="8"/><rect class="hot" x="167" y="212" width="62" height="34" rx="8"/><rect class="ink" x="232" y="212" width="108" height="34" rx="8"/>
 </svg>

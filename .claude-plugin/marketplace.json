@@ -12,8 +12,8 @@
       "source": {
         "source": "url",
         "url": "https://github.com/0xferit/live-gantt.git",
-        "ref": "live-gantt--v1.1.1",
-        "sha": "05df8307096323166face0c6e9d4d26c904056c9"
+        "ref": "live-gantt--v1.1.2",
+        "sha": "275d1ae67e68d0329f7b61ca9cb23e656da1ff0a"
       }
     },
     {

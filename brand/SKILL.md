@@ -35,4 +35,10 @@ This folder is `brand/` in https://github.com/0xferit/bench-and-wrench. If you o
 | Link preview, GitHub social preview | `share.png` |
 | Inside an interface | `silhouette-black.svg` on light or yellow, `silhouette-yellow.svg` on black |
 
+## Before a plugin goes to Anthropic's plugin directory
+
+- **Make the icon final before the first submission.** The directory refuses an update that adds, changes or removes some of a plugin's images or fonts, the icon included. The only other way through is an appeal that says why the change is needed.
+- For a new plugin, ship no image or font except the icon, and do not name an image file or point to the icon in a skill or other text. A README logo or browser icon belongs outside the folder that is submitted.
+- Every push to the tracked branch counts as a new version, and a new version closes an open appeal. Merge nothing to that branch until the appeal is decided.
+
 Installation instructions always cover Claude Code and Codex as equals, each with its own commands.

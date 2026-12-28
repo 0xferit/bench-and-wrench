@@ -1,0 +1,111 @@
+name: preview
+
+# Runs from main only, so a pull request cannot change how its own preview is published. The build job runs the pull
+# request's code without the Cloudflare token; the publish job holds the token and treats the built files as data.
+on:
+  workflow_run:
+    workflows: [site]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      pr:
+        description: Pull request to publish
+        type: number
+        required: true
+
+permissions: {}
+
+env:
+  PR: ${{ inputs.pr || github.event.workflow_run.pull_requests[0].number }}
+
+concurrency:
+  group: preview-${{ inputs.pr || github.event.workflow_run.pull_requests[0].number || github.run_id }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    if: >-
+      github.ref == 'refs/heads/main' && (
+        github.event_name == 'workflow_dispatch' || (
+          github.event.workflow_run.event == 'pull_request' &&
+          github.event.workflow_run.conclusion == 'success' &&
+          github.event.workflow_run.head_repository.full_name == github.repository &&
+          github.event.workflow_run.pull_requests[0]
+        )
+      )
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    outputs:
+      head: ${{ steps.revision.outputs.head }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: refs/pull/${{ env.PR }}/merge
+          fetch-depth: 2
+          persist-credentials: false
+      - id: revision
+        run: echo "head=$(git rev-parse HEAD^2)" >> "$GITHUB_OUTPUT"
+      - run: python3 -B scripts/build.py
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: dist
+          path: dist
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 1
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: preview
+    permissions:
+      pull-requests: write
+    env:
+      URL: https://pr-${{ inputs.pr || github.event.workflow_run.pull_requests[0].number }}-bench-and-wrench.0xferit.workers.dev/
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: dist
+          path: dist
+      - name: Accept only plain files and keep the preview out of search engines
+        run: |
+          test -z "$(find dist ! -type f ! -type d)"
+          printf '\n/*\n  X-Robots-Tag: noindex\n' >> dist/_headers
+          mkdir empty
+      - id: publish
+        name: Upload a version that takes no production traffic
+        working-directory: empty
+        run: |
+          npx --ignore-scripts wrangler@4.148.0 versions upload --assets ../dist --name bench-and-wrench --compatibility-date 2026-10-18 --preview-alias "pr-$PR" --message "Preview of pull request $PR"
+          curl --fail --silent --show-error --output /dev/null --retry 6 --retry-delay 5 --retry-all-errors "$URL"
+        env:
+          CLOUDFLARE_ACCOUNT_ID: abfb18f38d5263b5da582e40ba6ae552
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      - name: Report the preview on the pull request
+        if: always() && (steps.publish.outcome == 'success' || steps.publish.outcome == 'failure')
+        run: |
+          marker='<!-- bench-and-wrench-preview -->'
+          run="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          if [ "$OUTCOME" = success ]; then
+            text="**Preview:** $URL
+
+          It shows this pull request at \`${HEAD:0:7}\` merged into its base, published by [this run]($run). The live site is unchanged."
+          else
+            text="Publishing the preview of \`${HEAD:0:7}\` failed in [this run]($run). $URL may be missing or show an older version."
+          fi
+          comments="repos/$GITHUB_REPOSITORY/issues/$PR/comments"
+          existing=$(gh api --paginate "$comments?per_page=100" --jq ".[] | select(.user.login == \"github-actions[bot]\" and (.body | startswith(\"$marker\"))) | .id" | head -n 1)
+          if [ -n "$existing" ]; then
+            gh api --silent -X PATCH "repos/$GITHUB_REPOSITORY/issues/comments/$existing" -f body="$marker
+          $text"
+          else
+            gh api --silent "$comments" -f body="$marker
+          $text"
+          fi
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HEAD: ${{ needs.build.outputs.head }}
+          OUTCOME: ${{ steps.publish.outcome }}

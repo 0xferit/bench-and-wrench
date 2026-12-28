@@ -40,6 +40,8 @@ codex plugin add solidity-workbench@bench-and-wrench
 
 This installs Solidity Workbench, the plugin that holds the skill. Start a new session and ask Claude or Codex to reduce the storage cost of a contract. It shows you a plan before it edits anything.
 
+Solidity Workbench is also in Anthropic's plugin directory. Add it at [claude.ai/plugins](https://claude.ai/plugins), and Claude Code downloads it if you sign in with the same account.
+
 - [Skill source](https://github.com/0xferit/bench-and-wrench/tree/main/plugins/solidity-workbench)
 - [uint-quantization-lib](https://github.com/0xferit/uint-quantization-lib), which quantizes values that exact types cannot fit
 - [slot-recycling-lib](https://github.com/0xferit/slot-recycling-lib), which reuses freed slots

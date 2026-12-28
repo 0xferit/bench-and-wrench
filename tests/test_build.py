@@ -237,7 +237,7 @@ class WebsiteBuildTests(unittest.TestCase):
     def test_unsafe_link_fails_before_producing_a_page(self):
         path = self.root / "tools/live-gantt.md"
         path.write_text(path.read_text().replace(
-            "https://github.com/alkindilabs/live-gantt/pull/2", "javascript:alert",
+            "https://github.com/0xferit/live-gantt/pull/2", "javascript:alert",
         ))
         result = self.build()
         self.assertNotEqual(result.returncode, 0)

@@ -1,6 +1,6 @@
 # Live Gantt
 
-**Relationship: Built.** I build and maintain Live Gantt. Its source, releases, and issue tracker live in the alkindilabs/live-gantt repository linked below; this entry does not duplicate them.
+**Relationship: Built.** I build and maintain Live Gantt. Its source, releases, and issue tracker live in the 0xferit/live-gantt repository linked below; this entry does not duplicate them.
 
 Live Gantt shows a Claude Code development plan as a local timeline, with tasks, agents, dependencies, milestone progress, and estimated finish times.
 
@@ -24,13 +24,13 @@ Live Gantt requires Claude Code on macOS or Linux and Python 3.11 or later. It r
 
 ## Work behind the highlight
 
-The [progress and timeline improvements](https://github.com/alkindilabs/live-gantt/pull/2) made milestone outlooks clearer, improved inspection and keyboard access, and handled missing or stale information explicitly. The [release preparation](https://github.com/alkindilabs/live-gantt/pull/3) made that work available through normal plugin updates.
+The [progress and timeline improvements](https://github.com/0xferit/live-gantt/pull/2) made milestone outlooks clearer, improved inspection and keyboard access, and handled missing or stale information explicitly. The [release preparation](https://github.com/0xferit/live-gantt/pull/3) made that work available through normal plugin updates.
 
 ## Get it
 
-- [Source and installation instructions](https://github.com/alkindilabs/live-gantt)
-- [Latest release](https://github.com/alkindilabs/live-gantt/releases/latest)
-- [Report an issue upstream](https://github.com/alkindilabs/live-gantt/issues)
-- [Privacy and local data handling](https://github.com/alkindilabs/live-gantt#privacy)
+- [Source and installation instructions](https://github.com/0xferit/live-gantt)
+- [Latest release](https://github.com/0xferit/live-gantt/releases/latest)
+- [Report an issue upstream](https://github.com/0xferit/live-gantt/issues)
+- [Privacy and local data handling](https://github.com/0xferit/live-gantt#privacy)
 
 The upstream project offers a choice of the MIT or Apache License, Version 2.0. Live Gantt runs locally and has no analytics, remote assets, or outbound requests.

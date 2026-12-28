@@ -6,7 +6,7 @@ A personal collection of my own tools. Each entry explains the problem a tool so
 
 ## On the bench
 
-- [Live Gantt](tools/live-gantt.md): development progress and estimated milestone completion in Claude Code.
+- [Live Gantt](tools/live-gantt.md): development progress and estimated milestone completion in Claude Code and Codex.
 - [Linear Work Tree](tools/linear-work-tree.md): initiatives, projects, milestones, and assigned issues in one navigable hierarchy.
 - [Solidity Storage Optimizer](tools/solidity-storage-optimizer.md): fewer and reused storage slots in Solidity contracts.
 
@@ -40,7 +40,7 @@ codex plugin add live-gantt@bench-and-wrench
 codex plugin add solidity-workbench@bench-and-wrench
 ```
 
-Start a new session after installation. Live Gantt charts Claude Code and Codex sessions; its finish forecasts and plan reminders are for Claude Code, because Codex plans carry no estimates. See the [Live Gantt field notes](tools/live-gantt.md) for requirements and limitations. Solidity Workbench holds one skill, Solidity Storage Optimizer, which works in both hosts as `solidity-workbench:storage-optimizer`; it needs a Foundry project, and its [field notes](tools/solidity-storage-optimizer.md) say where it stops.
+Start a new session after installation. Live Gantt charts and forecasts work in both hosts: enter `/live-gantt:open` in Claude Code or `$live-gantt:open` in Codex to set up the chart. Its reminders during a session are only in Claude Code. See the [Live Gantt field notes](tools/live-gantt.md) for requirements and limitations. Solidity Workbench holds one skill, Solidity Storage Optimizer, which works in both hosts as `solidity-workbench:storage-optimizer`; it needs a Foundry project, and its [field notes](tools/solidity-storage-optimizer.md) say where it stops.
 
 Live Gantt is fetched from its upstream release at a pinned commit. Solidity Workbench is an original package whose source is in [plugins/solidity-workbench](plugins/solidity-workbench). Linear Work Tree remains a hosted website, not an installable plugin. Adding this marketplace does not install every entry automatically.
 

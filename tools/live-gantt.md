@@ -1,6 +1,6 @@
 # Live Gantt
 
-See a Claude Code or Codex session as a live timeline in your browser: what is running, what is waiting and which agents are at work. For Claude Code, it also forecasts when each milestone should finish. It reads files on your computer and sends nothing anywhere.
+See a Claude Code or Codex session as a live timeline in your browser: what is running, what is waiting, which agents are at work, and when each milestone should finish. It reads files on your computer and sends nothing anywhere.
 
 ## Why it earns a place
 
@@ -14,11 +14,11 @@ Long-running work is hard to follow in a stream of messages. Live Gantt puts the
 
 ## Limits to understand
 
-Finish times are estimates, not promises. They are only as good as the estimates and progress reports in the task list. Codex plans carry no estimates, so Codex sessions show steps and activity but no finish times.
+Finish times are estimates, not promises. They are only as good as the estimates and progress reports in the task list. In Codex, ask it to plan with Live Gantt: Codex's built-in plan tool holds no estimates, so it gives no finish times.
 
 It needs macOS or Linux and Python 3.11 or later. It reads local Claude Code and Codex files that are not a public interface, so an update to either can break parts of the chart for a while. It does not cover web chats or Cowork.
 
-In Claude Code, once set up, it reminds Claude to keep the plan current, and can hold a turn open to ask for a fix, at most once every five minutes. You can turn the reminders off.
+Reminders during a session are only in Claude Code. Once the chart is set up, they ask Claude to keep the plan current, and can hold a turn open for a fix, at most once every five minutes. You can turn them off. Codex is told what is missing only when it publishes a plan.
 
 ## Work behind the highlight
 
@@ -40,7 +40,7 @@ codex plugin marketplace add 0xferit/bench-and-wrench
 codex plugin add live-gantt@bench-and-wrench
 ```
 
-Start a new session and ask Claude or Codex to open Live Gantt. In Claude Code, you can also run `/live-gantt:open`. The first time, it offers to set up the chart.
+Start a new session, then enter `/live-gantt:open` in Claude Code or `$live-gantt:open` in Codex. The first time, it asks before setting up the chart.
 
 - [Source and setup](https://github.com/0xferit/live-gantt)
 - [Latest release](https://github.com/0xferit/live-gantt/releases/latest)

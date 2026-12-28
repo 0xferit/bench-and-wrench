@@ -14,12 +14,11 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-light-32.png" media="(prefers-color-scheme: light)">
-  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-dark-32.png" media="(prefers-color-scheme: dark)">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/icon-32.png">
   <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml" sizes="any">
   <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon-180.png">
-  <link rel="preload" href="assets/fonts/archivo-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
   <script src="app.js" defer></script>
 </head>
@@ -30,19 +29,7 @@
       <h1>{{title}}</h1>
       <p>{{tagline}}</p>
     </div>
-    <svg class="spanner" viewBox="112 90 994 230" aria-hidden="true">
-      <defs>
-        <path id="spanner" fill-rule="evenodd" d="M325.5 178 912.3 182A92 92 0 0 1 1085.3 160H1012.5V240H1085.3A92 92 0 0 1 912.3 218L325.5 222A98 98 0 1 1 325.5 178ZM284 200 257 153.2H203L176 200 203 246.8H257Z"/>
-        <clipPath id="spanner-clip"><use href="#spanner"/></clipPath>
-        <linearGradient id="steel" gradientUnits="userSpaceOnUse" x1="0" y1="100" x2="0" y2="300"><stop stop-color="#fffefb"/><stop offset=".5" stop-color="#efece5"/><stop offset="1" stop-color="#bfbab0"/></linearGradient>
-        <linearGradient id="groove" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#b3aea3"/><stop offset="1" stop-color="#dedad1"/></linearGradient>
-      </defs>
-      <use class="spanner-cast" href="#spanner" x="6" y="18"/>
-      <use class="spanner-body" href="#spanner"/>
-      <g clip-path="url(#spanner-clip)"><use class="spanner-edge" href="#spanner"/></g>
-      <circle class="spanner-ring" cx="230" cy="200" r="76"/>
-      <rect class="spanner-groove" x="380" y="193" width="470" height="14" rx="7"/>
-    </svg>
+    <div class="wall">{{wall}}</div>
   </header>
   <main id="tools" aria-label="Tools">
 {{tools}}

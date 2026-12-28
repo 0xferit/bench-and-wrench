@@ -20,7 +20,7 @@ The repository is an installable marketplace for Claude Code and Codex. `.claude
 
 ## Brand
 
-`brand/` holds the identity shared by every tool: the guide, colours and type, one silhouette per tool, and the script that draws icons, logos and share cards from them. The drawn files are committed so other repositories can copy them without running anything. The folder is also an agent skill; `.claude/skills` and `.agents/skills` link to it so Claude Code and Codex read the same text. It is for people working on these tools and is not in the marketplace. The website does not use it yet.
+`brand/` holds the identity shared by every tool: the guide, colours and type, one silhouette per tool, and the script that draws icons, logos and share cards from them. The drawn files are committed so other repositories can copy them without running anything. The folder is also an agent skill; `.claude/skills` and `.agents/skills` link to it so Claude Code and Codex read the same text. It is for people working on these tools and is not in the marketplace. The website reads its silhouettes, icons and share card from here.
 
 ## Website
 
@@ -30,9 +30,9 @@ For each tool the page shows the opening paragraph and how to get the tool: ever
 
 The renderer supports paragraphs, flat lists, fenced commands, and inline links, emphasis and code. It escapes authored text and rejects executable link schemes. It is deliberately not a general Markdown engine.
 
-`site/style.css` defines the colours, with a dark palette that redefines the same names; the build takes the browser theme colour and the favicon's colours from it. [DESIGN.md](DESIGN.md) explains how they are used. `site/app.js` only adds a Copy button to each command. Archivo and Geist Mono are self-hosted with their Open Font License texts, so the page makes no third-party requests.
+`site/style.css` defines the colours, with a dark palette that redefines the same names; the build takes the browser theme colour from it. [DESIGN.md](DESIGN.md) explains how they are used. `site/app.js` only adds a Copy button to each command. Barlow and Geist Mono are self-hosted, cut down to Latin characters, with their Open Font License texts, so the page makes no third-party requests.
 
-`site/assets/og-image.png` is the page's first screen captured at 1200 by 630 pixels, and the PNG icons beside it are rendered from `site/assets/mark.svg`. They are committed because the build has no rasteriser, and must be captured again when the title, the drawing or the palette changes.
+The header's silhouettes and each tool's icon are drawn from `brand/tools.json`; a tool's catalog entry and brand entry share one name. The browser icons and the link preview image are copied from `brand/assets/bench-and-wrench/`, so `uv run brand/build.py` is the only step after changing them.
 
 ## Hosting
 

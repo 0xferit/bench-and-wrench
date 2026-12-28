@@ -28,7 +28,7 @@ class WebsiteBuildTests(unittest.TestCase):
         self.directory = tempfile.TemporaryDirectory()
         self.addCleanup(self.directory.cleanup)
         self.root = Path(self.directory.name)
-        for name in ("site", "scripts", "tools"):
+        for name in ("site", "scripts", "tools", "brand"):
             shutil.copytree(ROOT / name, self.root / name)
         shutil.copy2(ROOT / "README.md", self.root / "README.md")
 
@@ -61,7 +61,7 @@ class WebsiteBuildTests(unittest.TestCase):
         self.assertIn("A singular moment.", page)
         self.assertEqual(re.findall(r'<article class="tool" id="([^"]+)"', page), ["live-gantt", "linear-work-tree", "solidity-storage-optimizer", "boundary-tool"])
         self.assertNotIn("{{", page)
-        self.assertTrue((self.root / "dist/assets/mark.svg").is_file())
+        self.assertTrue((self.root / "dist/assets/icon.svg").is_file())
 
     def test_an_entry_missing_one_of_the_four_parts_fails_before_producing_a_page(self):
         entry = self.root / "tools/live-gantt.md"
@@ -124,7 +124,7 @@ class WebsiteBuildTests(unittest.TestCase):
         page = (self.root / "dist/index.html").read_text()
         self.assertEqual(set(re.findall(r'href="#([^"]+)"', page)) - set(re.findall(r'\bid="([^"]+)"', page)), set())
         assets = set(re.findall(r'(?:href|src)="((?:assets/|style|app)[^"#]+)', page))
-        self.assertIn("assets/favicon-dark-32.png", assets)
+        self.assertIn("assets/icon-32.png", assets)
         self.assertEqual({path for path in assets if not (self.root / "dist" / path).is_file()}, set())
 
     def test_plugin_homepages_on_the_site_lead_to_an_entry(self):
@@ -156,18 +156,26 @@ class WebsiteBuildTests(unittest.TestCase):
         page = (self.root / "dist/index.html").read_text()
         self.assertIn('<meta property="og:image" content="https://example.test/bench/assets/og-image.png">', page)
 
-    def test_theme_and_favicon_colours_come_from_the_light_palette(self):
+    def test_theme_colours_match_the_brand_kit(self):
         result = self.build()
         self.assertEqual(result.returncode, 0, result.stderr)
         light, _ = palettes()
         self.assertIn(f'<meta name="theme-color" content="{light["brand"]}">', (self.root / "dist/index.html").read_text())
-        icon = (self.root / "dist/assets/mark.svg").read_text()
-        for token in ("ink", "paper", "brand"):
-            self.assertIn(f"fill:var(--{token},{light[token]})", icon)
+        kit = {colour["name"]: colour["value"] for colour in json.loads((ROOT / "brand/tokens.json").read_text())["color"]}
+        for ours, theirs in {"brand": "board", "brand-shadow": "shadow", "on-brand": "black", "ink": "black", "paper": "white", "panel": "panel", "muted": "muted"}.items():
+            self.assertEqual(light[ours], kit[theirs], ours)
+
+    def test_the_header_shows_every_tool_in_the_brand_kit(self):
+        result = self.build()
+        self.assertEqual(result.returncode, 0, result.stderr)
+        page = (self.root / "dist/index.html").read_text()
+        wall = re.search(r'<div class="wall">(.*?)</div>', page, re.DOTALL).group(1)
+        for tool in json.loads((ROOT / "brand/tools.json").read_text()):
+            self.assertIn(f'd="{tool["silhouette"]}"', wall)
 
     def test_text_contrast_is_at_least_four_and_a_half_to_one_in_both_palettes(self):
         for scheme in palettes():
-            for text, ground in (("ink", "paper"), ("muted", "paper"), ("ink", "panel"), ("muted", "panel"), ("paper", "ink"), ("on-brand", "brand"), ("on-brand", "brand-deep")):
+            for text, ground in (("ink", "paper"), ("muted", "paper"), ("ink", "panel"), ("muted", "panel"), ("paper", "ink"), ("on-brand", "brand")):
                 darker, lighter = sorted(luminance(scheme[name]) for name in (text, ground))
                 self.assertGreaterEqual((lighter + 0.05) / (darker + 0.05), 4.5, f"--{text} on --{ground}")
 

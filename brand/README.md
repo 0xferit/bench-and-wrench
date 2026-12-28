@@ -29,7 +29,7 @@ A plugin that holds one skill uses that skill's hand tool, so Solidity Workbench
 | Muted, muted dark | `#56534e`, `#bdbab3` | Body text on light and on dark |
 
 - Text on yellow is always black. Yellow is never a text colour on white: it cannot be read.
-- Yellow comes in large fields, not small accents. One field a page is enough.
+- Yellow comes in large fields, not small accents. One field a page is enough. In a drawing it may also mark the one part the drawing is about.
 - There are no colours per tool. The outline tells tools apart.
 
 ## Type

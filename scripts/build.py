@@ -1,6 +1,7 @@
 """Build the website from the README and the catalog entries it links to."""
 
 import html
+import json
 from pathlib import Path
 import re
 import shutil
@@ -9,6 +10,13 @@ from urllib.parse import urlsplit
 
 
 ROOT = Path(__file__).resolve().parents[1]
+BRAND_FILES = {
+    "icon.svg": "icon.svg",
+    "icon-32.png": "icon-32.png",
+    "icon-192.png": "icon-192.png",
+    "apple-touch-icon-180.png": "icon-square-180.png",
+    "og-image.png": "share.png",
+}
 REPOSITORY_URL = "https://github.com/0xferit/bench-and-wrench"
 INLINE_TOKEN = re.compile(r"\[([^\]]+)\]\(([^)]+)\)|\*\*([^*]+)\*\*|`([^`]+)`")
 CATALOG_LINK = re.compile(r"^- \[[^\]]+\]\((tools/[a-z0-9-]+\.md)\):", re.MULTILINE)
@@ -102,7 +110,17 @@ def _links(blocks):
     return [(label, target) for text in texts for label, target, _, _ in INLINE_TOKEN.findall(text) if target]
 
 
-def _tool(root, path):
+def _silhouettes(root):
+    """Each tool's outline over its painted shadow, as the brand kit draws it."""
+    return {
+        tool["id"]: '<svg class="outline" viewBox="0 0 100 100" aria-hidden="true">'
+        f'<path class="shadow" transform="translate(4 5)" d="{html.escape(tool["silhouette"])}"/>'
+        f'<path d="{html.escape(tool["silhouette"])}"/></svg>'
+        for tool in json.loads((root / "brand/tools.json").read_text("utf-8"))
+    }
+
+
+def _tool(root, path, silhouettes):
     title, opening, sections = _parse((root / path).read_text())
     missing = [heading for heading in ENTRY_SECTIONS if heading not in sections]
     if not opening:
@@ -129,7 +147,7 @@ def _tool(root, path):
     return f'''    <article class="tool" id="{slug}">
       {picture.read_text().strip() if picture.exists() else "<div></div>"}
       <div>
-        <h2>{_prose(title)}</h2>
+        <h2>{silhouettes.get(slug, "")}{_prose(title)}</h2>
         <div class="tool-intro">{_render(opening)}</div>
         <div class="tool-access">{_render(steps)}{link}</div>
         <details><summary>Uses and limits</summary><div class="notes">{notes}</div></details>
@@ -154,25 +172,24 @@ def _build(root):
     if address is None:
         raise ValueError("The README's Deployment section must link to the public website")
     palette = dict(reversed(COLOUR_TOKEN.findall((root / "site/style.css").read_text())))
+    silhouettes = _silhouettes(root)
     values = {
         "title": _prose(title),
         "tagline": _prose(tagline),
         "intro": _prose(intro),
         "repository_url": REPOSITORY_URL,
         "site_address": html.escape(address.rstrip("/") + "/"),
-        "tools": "\n".join(_tool(root, path) for path in catalog),
+        "tools": "\n".join(_tool(root, path, silhouettes) for path in catalog),
         "theme_brand": palette["brand"],
-        "theme_ink": palette["ink"],
-        "theme_paper": palette["paper"],
-        "theme_accent": palette["brand"],
+        "wall": "".join(silhouettes.values()),
     }
     page = _fill((root / "site/template.html").read_text(), values)
-    mark = _fill((root / "site/assets/mark.svg").read_text(), values)
     output = root / "dist"
     shutil.rmtree(output, ignore_errors=True)
     shutil.copytree(root / "site/assets", output / "assets")
     (output / "index.html").write_text(page)
-    (output / "assets/mark.svg").write_text(mark)
+    for name, source in BRAND_FILES.items():
+        shutil.copy2(root / "brand/assets/bench-and-wrench" / source, output / "assets" / name)
     for name in ("style.css", "app.js", "robots.txt"):
         shutil.copy2(root / "site" / name, output / name)
     print(f"Built {len(catalog)} catalog entries into dist/")

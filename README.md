@@ -6,7 +6,7 @@ A personal collection of tools I build or curate. Each entry explains the proble
 
 ## On the bench
 
-- [Live Gantt](tools/live-gantt.md): development progress and estimated milestone completion in Claude Code.
+- [Live Gantt](tools/live-gantt.md): development progress and estimated milestone completion in Claude Code and Codex.
 - [Linear Work Tree](tools/linear-work-tree.md): initiatives, projects, milestones, and assigned issues in one navigable hierarchy.
 - [Solidity Storage Optimizer](tools/solidity-storage-optimizer.md): fewer and reused storage slots in Solidity contracts.
 
@@ -45,7 +45,7 @@ codex plugin add live-gantt@bench-and-wrench
 codex plugin add solidity-workbench@bench-and-wrench
 ```
 
-Start a new session after installation. Live Gantt's task planning and timeline read **Claude Code sessions**. Installing its skills in Codex does not add tracking of Codex tasks. See the [Live Gantt field notes](tools/live-gantt.md) for requirements and limitations. Solidity Workbench holds one skill, Solidity Storage Optimizer, which works in both hosts as `solidity-workbench:storage-optimizer`; it needs a Foundry project, and its [field notes](tools/solidity-storage-optimizer.md) say where it stops.
+Start a new session after installation. Live Gantt plans and charts work in both hosts: enter `/live-gantt:open` in Claude Code or `$live-gantt:open` in Codex to set up the chart. See the [Live Gantt field notes](tools/live-gantt.md) for requirements and limitations. Solidity Workbench holds one skill, Solidity Storage Optimizer, which works in both hosts as `solidity-workbench:storage-optimizer`; it needs a Foundry project, and its [field notes](tools/solidity-storage-optimizer.md) say where it stops.
 
 Live Gantt is fetched from its upstream release at a pinned commit. Solidity Workbench is an original package whose source is in [plugins/solidity-workbench](plugins/solidity-workbench). Linear Work Tree remains a hosted website, not an installable plugin. Adding this marketplace does not install every entry automatically or submit it to either provider's official directory.
 

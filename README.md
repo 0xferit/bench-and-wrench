@@ -1,8 +1,8 @@
 # Ferit's Bench and Wrench
 
-Software tools, chosen with care.
+Developer tools I build or pick, with a plain note on where each one stops.
 
-A personal collection of tools I build or curate. Each entry explains the problem a tool solves, why it earns a place, and where its limits are. The aim is useful judgment backed by working software.
+A personal collection of tools I build or curate. Each entry explains the problem a tool solves, why it earns a place, and where its limits are.
 
 ## On the bench
 
@@ -12,8 +12,8 @@ A personal collection of tools I build or curate. Each entry explains the proble
 
 ## What the labels mean
 
-- **Built:** I build and maintain the tool. The entry links to its source and credits collaborators.
-- **Curated:** I selected and documented the tool here. Support and releases remain with the upstream project.
+- **Built:** I build and maintain this tool. The entry links to its source and credits collaborators.
+- **Curated:** I picked this tool but do not maintain it. Support and releases remain with the upstream project.
 
 A curated entry claims neither authorship nor maintenance.
 

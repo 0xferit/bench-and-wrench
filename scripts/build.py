@@ -17,29 +17,36 @@ COMMAND = re.compile(r"^```\w*\n(.+?)\n```$", re.DOTALL)
 RELATIONSHIP = re.compile(r"\*\*Relationship: ([^.]+)\.\*\*")
 LABEL = re.compile(r"\*\*([^*]+):\*\* (.+)")
 COLOUR_TOKEN = re.compile(r"--([a-z-]+):\s*(#[0-9a-f]{6});")
-REASON_HEADING = "Why it earns a place"
-USE_HEADING = "When it is useful"
-LIMITS_HEADING = "Limits to understand"
-ENTRY_SECTIONS = (USE_HEADING, LIMITS_HEADING, REASON_HEADING)
+APOSTROPHE = re.compile(r"(?<=\w)'(?=\w|\s|$)")
+# The sections every entry has, in the order the page shows them, and what the page calls them.
+ENTRY_SECTIONS = {
+    "When it is useful": "Good for",
+    "Limits to understand": "Limits",
+    "Why it earns a place": "Why it is here",
+}
+
+
+def _prose(text):
+    return html.escape(APOSTROPHE.sub("\u2019", text))
 
 
 def _inline(text):
     parts = []
     cursor = 0
     for match in INLINE_TOKEN.finditer(text):
-        parts.append(html.escape(text[cursor:match.start()]))
+        parts.append(_prose(text[cursor:match.start()]))
         label, target, strong, code = match.groups()
         if target is not None:
             parsed = urlsplit(target)
             if parsed.scheme not in ("", "https", "http") or (parsed.netloc and not parsed.scheme):
                 raise ValueError(f"Unsupported link: {target}")
-            parts.append(f'<a href="{html.escape(target)}">{html.escape(label)}</a>')
+            parts.append(f'<a href="{html.escape(target)}">{_prose(label)}</a>')
         elif strong is not None:
-            parts.append(f"<strong>{html.escape(strong)}</strong>")
+            parts.append(f"<strong>{_prose(strong)}</strong>")
         else:
             parts.append(f"<code>{html.escape(code)}</code>")
         cursor = match.end()
-    parts.append(html.escape(text[cursor:]))
+    parts.append(_prose(text[cursor:]))
     return "".join(parts)
 
 
@@ -85,7 +92,7 @@ def _links(blocks):
     return [(label, target) for text in texts for label, target, _, _ in INLINE_TOKEN.findall(text) if target]
 
 
-def _tool(root, path):
+def _tool(root, path, labels):
     title, opening, sections = _parse((root / path).read_text())
     paragraphs = [value for kind, value in opening if kind == "p"]
     relationship = RELATIONSHIP.match(paragraphs[0]) if paragraphs else None
@@ -102,23 +109,25 @@ def _tool(root, path):
     lists = [at for at, (kind, _) in enumerate(access) if kind == "ul"]
     steps = access[:lists[0]] if lists else access
     links = _links(access[lists[0]:]) if lists else []
-    link = f'<p class="tool-link">{_inline("[{}]({})".format(*links[0]))}</p>' if links else ""
+    # A tool with no install command is one to open, so its link is the main action.
+    style = "tool-link" if any(kind == "command" for kind, _ in steps) else "tool-open"
+    link = f'<p class="{style}">{_inline("[{}]({})".format(*links[0]))}</p>' if links else ""
     for text in sections.values():
         _render(_blocks(text))
     slug = Path(path).stem
     picture = root / "site/pictures" / f"{slug}.svg"
     notes = "".join(
-        f'<section><h3>{heading}</h3>{_render(_blocks(sections[heading]))}</section>'
-        for heading in ENTRY_SECTIONS
+        f'<section><h3>{name}</h3>{_render(_blocks(sections[heading]))}</section>'
+        for heading, name in ENTRY_SECTIONS.items()
     )
     return f'''    <article class="tool" id="{slug}">
       {picture.read_text().strip() if picture.exists() else "<div></div>"}
       <div>
-        <h2>{html.escape(title)}</h2>
-        <p class="tool-label">{html.escape(relationship.group(1))}</p>
+        <h2>{_prose(title)}</h2>
+        <p class="tool-label">{_prose(labels[relationship.group(1)].partition(". ")[0].rstrip("."))}</p>
         <div class="tool-intro">{_render([("p", value) for value in paragraphs[1:]])}</div>
         <div class="tool-access">{_render(steps)}{link}</div>
-        <details><summary>When it helps and where it stops</summary><div class="notes">{notes}</div></details>
+        <details><summary>Uses and limits</summary><div class="notes">{notes}</div></details>
       </div>
     </article>'''
 
@@ -139,16 +148,15 @@ def _build(root):
     address = next((target for _, target in _links(_blocks(sections["Deployment"])) if target.startswith("https://")), None)
     if address is None:
         raise ValueError("The README's Deployment section must link to the public website")
-    labels = [LABEL.match(item).groups() for kind, items in _blocks(sections["What the labels mean"]) if kind == "ul" for item in items]
+    labels = dict(LABEL.match(item).groups() for kind, items in _blocks(sections["What the labels mean"]) if kind == "ul" for item in items)
     palette = dict(reversed(COLOUR_TOKEN.findall((root / "site/style.css").read_text())))
     values = {
-        "title": html.escape(title),
-        "tagline": html.escape(tagline),
-        "intro": html.escape(intro),
+        "title": _prose(title),
+        "tagline": _prose(tagline),
+        "intro": _prose(intro),
         "repository_url": REPOSITORY_URL,
         "site_address": html.escape(address.rstrip("/") + "/"),
-        "tools": "\n".join(_tool(root, path) for path in catalog),
-        "labels": "".join(f"<div><dt>{html.escape(label)}</dt><dd>{_inline(text)}</dd></div>" for label, text in labels),
+        "tools": "\n".join(_tool(root, path, labels) for path in catalog),
         "credit": _inline(" ".join(sections["Credits"].split())),
         "theme_brand": palette["brand"],
         "theme_ink": palette["ink"],
